@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Hub | Luhxann</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="no-select">
+    <nav>
+        <button onclick="showSection('player-section')">Player</button>
+        <button onclick="showSection('playlist-section')">Playlist</button>
+        <button onclick="showSection('private-section')">Private</button>
+    </nav>
+
+    <div class="wrapper">
+        <main id="player-section" class="content-section">
+            <div class="input-group">
+                <input type="text" id="videoUrl" placeholder="Paste YouTube link here...">
+                <button onclick="loadVideo()">Play</button>
+            </div>
+
+            <div id="player-container">
+                <div id="player"></div>
+            </div>
+
+            <div class="controls">
+                <button onclick="copyLink()">Copy Video Link</button>
+                <button id="loopBtn" onclick="toggleLoop()">Loop: OFF</button>
+            </div>
+        </main>
+
+        <main id="playlist-section" class="content-section" style="display: none;">
+            <div id="playlist-display">
+            </div>
+        </main>
+
+        <main id="private-section" class="content-section" style="display: none;">
+            <div id="password-gate">
+                <p>Enter password to unlock private collection</p>
+                <div class="input-group">
+                    <input type="password" id="privatePassInput" placeholder="Password...">
+                    <button onclick="unlockPrivate()">Unlock</button>
+                </div>
+            </div>
+            <div id="private-display" style="display: none;">
+            </div>
+        </main>
+        <footer>
+            <h1 class="creator-credit">LUHXANN WAS THE CREATOR OF THIS 😂😂</h1>
+            <div class="tech-description">
+                <p>
+                    This high-performance media interface was engineered using a modern stack including 
+                    <strong>React</strong> and <strong>Svelte</strong> concepts, styled with advanced 
+                    <strong>CSS3</strong>, and structured with <strong>HTML5</strong>. By leveraging 
+                    powerful <strong>frontend</strong> state management and <strong>backend</strong> 
+                    API integrations, this portal provides a seamless, low-latency streaming experience.
+                </p>
+            </div>
+        </footer>
+    </div>
+    <div id="notification-container"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
